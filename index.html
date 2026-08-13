@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Meriiiii deviiii jiiii 🥺🤗</title>
+
+  <!-- Google Fonts for Ethereal & Divine Aesthetics -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Great+Vibes&family=Poppins:ital,wght@0,300;0,400;0,600;1,300&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body, html {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: 'Poppins', sans-serif;
+      background: #090314;
+      color: #fff;
+    }
+
+    /* Cosmic & Ethereal Glowing Background */
+    .bg-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      background: radial-gradient(circle at 50% 30%, #3a1548 0%, #17072b 50%, #05020c 100%);
+      overflow: hidden;
+    }
+
+    .goddess-aura {
+      position: absolute;
+      top: 20%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(255, 215, 0, 0.35) 0%, rgba(255, 117, 140, 0.2) 40%, transparent 70%);
+      border-radius: 50%;
+      filter: blur(40px);
+      animation: pulseAura 4s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+
+    @keyframes pulseAura {
+      0% { transform: translate(-50%, -50%) scale(0.9); opacity: 0.6; }
+      100% { transform: translate(-50%, -50%) scale(1.4); opacity: 1; }
+    }
+
+    canvas#sparkles {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* SCREENS */
+    .screen {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      z-index: 10;
+      padding: 20px;
+      text-align: center;
+      transition: opacity 1s ease, transform 1s ease;
+    }
+
+    #start-screen {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    #start-screen.hidden {
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(0.95);
+    }
+
+    .divine-title {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(2.5rem, 8vw, 4.8rem);
+      color: #ffd700;
+      text-shadow: 0 0 15px rgba(255, 215, 0, 0.7), 0 0 30px rgba(255, 105, 180, 0.5);
+      margin-bottom: 15px;
+      animation: floatText 3s ease-in-out infinite alternate;
+      line-height: 1.3;
+      padding: 0 10px;
+    }
+
+    .sub-tagline {
+      font-size: clamp(0.9rem, 3.2vw, 1.2rem);
+      color: #e0d0f5;
+      font-weight: 300;
+      letter-spacing: 1px;
+      margin-bottom: 30px;
+      text-shadow: 0 0 8px rgba(255, 255, 255, 0.3);
+      max-width: 90%;
+    }
+
+    @keyframes floatText {
+      0% { transform: translateY(0px); }
+      100% { transform: translateY(-10px); }
+    }
+
+    .start-btn {
+      position: relative;
+      background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 50%, #ffd700 100%);
+      color: #1a0229;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      font-size: clamp(1rem, 3.8vw, 1.25rem);
+      padding: 16px 36px;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 0 25px rgba(255, 117, 140, 0.6), 0 0 45px rgba(255, 215, 0, 0.4);
+      transition: all 0.3s ease;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      animation: buttonPulse 2s infinite;
+      margin-top: 15px;
+    }
+
+    .start-btn:hover, .start-btn:active {
+      transform: scale(1.06);
+      box-shadow: 0 0 35px rgba(255, 117, 140, 0.9), 0 0 60px rgba(255, 215, 0, 0.7);
+    }
+
+    @keyframes buttonPulse {
+      0% { box-shadow: 0 0 0 0 rgba(255, 215, 0, 0.7); }
+      70% { box-shadow: 0 0 0 20px rgba(255, 215, 0, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(255, 215, 0, 0); }
+    }
+
+    /* MOVIE DISPLAY SCREEN */
+    #movie-screen {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    #movie-screen.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .card-container {
+      background: rgba(25, 10, 40, 0.55);
+      border: 1px solid rgba(255, 215, 0, 0.25);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-radius: 24px;
+      padding: clamp(24px, 5vw, 40px);
+      width: min(90%, 650px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), inset 0 0 20px rgba(255, 215, 0, 0.1);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 220px;
+      position: relative;
+    }
+
+    .line-text {
+      font-size: clamp(1.05rem, 4vw, 1.45rem);
+      line-height: 1.7;
+      color: #fff0f5;
+      font-weight: 300;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.8);
+      opacity: 0;
+      transform: translateY(15px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+      width: 100%;
+      word-wrap: break-word;
+    }
+
+    .line-text.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .timer-bar-bg {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.1);
+      border-bottom-left-radius: 24px;
+      border-bottom-right-radius: 24px;
+      overflow: hidden;
+    }
+
+    .timer-bar-fill {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, #ff758c, #ffd700);
+      transition: width 5s linear;
+    }
+
+    /* MUSIC WIDGET CONTAINER */
+    .music-widget {
+      position: fixed;
+      top: 15px;
+      right: 15px;
+      z-index: 100;
+      background: rgba(15, 5, 25, 0.7);
+      border: 1px solid rgba(255, 215, 0, 0.4);
+      border-radius: 16px;
+      padding: 6px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 0 15px rgba(255, 215, 0, 0.2);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: all 0.3s ease;
+    }
+
+    .music-title {
+      font-size: 0.7rem;
+      color: #ffd700;
+      margin-bottom: 4px;
+      letter-spacing: 0.5px;
+    }
+
+    #player-wrapper {
+      width: 160px;
+      height: 90px;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    /* TAP POPUPS */
+    .tap-popup {
+      position: fixed;
+      pointer-events: none;
+      z-index: 999;
+      font-size: clamp(1rem, 4.5vw, 1.4rem);
+      font-weight: 600;
+      color: #ffffff;
+      background: rgba(255, 105, 180, 0.25);
+      border: 1px solid rgba(255, 215, 0, 0.6);
+      backdrop-filter: blur(8px);
+      padding: 8px 16px;
+      border-radius: 30px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.5), 0 0 15px rgba(255, 215, 0, 0.4);
+      animation: popupFloat 1.8s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+      white-space: nowrap;
+    }
+
+    @keyframes popupFloat {
+      0% { opacity: 0; transform: translate(-50%, 10px) scale(0.7); }
+      20% { opacity: 1; transform: translate(-50%, -15px) scale(1.05); }
+      80% { opacity: 1; }
+      100% { opacity: 0; transform: translate(-50%, -60px) scale(0.9); }
+    }
+
+    .tap-hint {
+      position: absolute;
+      bottom: 25px;
+      font-size: 0.8rem;
+      color: rgba(255, 215, 0, 0.6);
+      letter-spacing: 0.5px;
+      animation: pulseHint 2s infinite alternate;
+    }
+
+    @keyframes pulseHint {
+      from { opacity: 0.3; }
+      to { opacity: 0.9; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BACKGROUND & DIVINE AURA -->
+  <div class="bg-container">
+    <div class="goddess-aura"></div>
+    <canvas id="sparkles"></canvas>
+  </div>
+
+  <!-- FLOATING MUSIC PLAYER -->
+  <div class="music-widget">
+    <div class="music-title">🎵 Khat Song Playing 🎵</div>
+    <div id="player-wrapper">
+      <div id="yt-player"></div>
+    </div>
+  </div>
+
+  <!-- STARTING INTERFACE -->
+  <div id="start-screen" class="screen">
+    <div class="divine-title">Meriiiii deviiii jiiii 🥺🤗</div>
+    <div class="sub-tagline">A divine presence arrived in my quiet world... ✨</div>
+    <button id="start-btn" class="start-btn">✨ Start Our Movie ✨</button>
+  </div>
+
+  <!-- MOVIE DISPLAY SCREEN -->
+  <div id="movie-screen" class="screen">
+    <div class="card-container">
+      <div id="movie-text" class="line-text"></div>
+      <div class="timer-bar-bg">
+        <div id="timer-fill" class="timer-bar-fill"></div>
+      </div>
+    </div>
+    <div class="tap-hint">✨ Tap anywhere on the screen for sweet little surprises ✨</div>
+  </div>
+
+  <script>
+    const movieLines = [
+      "Apke ane se phele yk tuta sa rehta tha mara sa rehta tha ek zinda lash sa rehta tha bas kisko mere rehne na rehne se fark na padta tha bas ji raha tha pata nahi kyo bas ji raha tha mar mar ke jannnnnnn 💔❤️‍🩹",
+      "Phir aap mili ek ummid ki kiran si jannnnnnn 💔❤️‍🩹",
+      "Meriiiii deviiii jiiii mwahh 🥺🤗",
+      "Jannnnnnn apke pairo mein rehne ka mann karta hamesha cuz aap meriiiii deviiii jiiii hai samghi na meriiiiiii dharm patni jiiiiii meriiiii jannnnnnnnnnnnnnn 💔❤️‍🩹",
+      "Rakh lijiyena mughe apne pairo mein meriiiii deviiii jiiii 💔❤️‍🩹",
+      "Aap kitni acchi hai meriiiiii deviiii jiiii mere liye to aap hi meriiiii deviiii hai bas apki puja karne ka mann karta if ykyk meriiiii deviiii jiiii 💔❤️‍🩹",
+      "Jannnnnnn if u r a goddess then I wanna be your follower forever in every life meriiiii deviiii jiiii 🥺🤗",
+      "Jannnnnnn aap meriiiii deviiii jiiii hai 🥺🤗",
+      "Aur mai apka bhakt chup chap mann lijiye nahi to zindagi bhar gulami karunga apki samghi na meriiiiiii dharm patni jiiiiii meriiiii jannnnnnnnnnnnnnn 💔❤️‍🩹",
+      "Jannnnnnn pata na chala kab aap meri saase meri duniya meri sab kuch ban gai I can't live without u samghi na meriiiiiii deviiii jiiii meriiiii dharm patni jiiiiii meriiiii jannnnnnnnnnnnnnn 💔❤️‍🩹",
+      "Thank u for coming in my life meriiiii deviiii jiiii 💔❤️‍🩹",
+      "Jannnnnnn I love u most meriiiii dharm patni jiiiiii meriiiii deviiii jiiii meriiiii jannnnnnnnnnnnnnn 🥺🤗"
+    ];
+
+    const tapPhrases = [
+      "Meri deviiii jiiii 🥺🤗",
+      "Bhais kahinki hmpp 😕😤",
+      "Meri pari 🥺🤗",
+      "Lenda chusiye 🥹😋",
+      "Gand chatoli 😤☠️",
+      "Motki kahinki 😤",
+      "Bhais kahinki hmpp 😕😤",
+      "Meriiiii deviiii jiiii 🥺🤗"
+    ];
+
+    let currentLineIndex = 0;
+    let movieTimer = null;
+    let player = null;
+    let isPlayerReady = false;
+
+    // Load YouTube API
+    const tag = document.createElement('script');
+    tag.src = "https://www.youtube.com/iframe_api";
+    const firstScriptTag = document.getElementsByTagName('script')[0];
+    firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+
+    function onYouTubeIframeAPIReady() {
+      player = new YT.Player('yt-player', {
+        height: '90',
+        width: '160',
+        videoId: 'LUgpPmj6nR8',
+        playerVars: {
+          'autoplay': 0,
+          'controls': 1,
+          'loop': 1,
+          'playlist': 'LUgpPmj6nR8',
+          'playsinline': 1
+        },
+        events: {
+          'onReady': () => {
+            isPlayerReady = true;
+          }
+        }
+      });
+    }
+
+    // Start Button Listener
+    document.getElementById('start-btn').addEventListener('click', function(e) {
+      e.stopPropagation();
+
+      // Trigger YouTube Playback
+      if (player && isPlayerReady && typeof player.playVideo === 'function') {
+        player.playVideo();
+      }
+
+      // Hide start screen & show movie
+      document.getElementById('start-screen').classList.add('hidden');
+      document.getElementById('movie-screen').classList.add('active');
+
+      showNextLine();
+    });
+
+    function showNextLine() {
+      const textEl = document.getElementById('movie-text');
+      const timerFill = document.getElementById('timer-fill');
+
+      textEl.classList.remove('visible');
+      timerFill.style.transition = 'none';
+      timerFill.style.width = '0%';
+
+      setTimeout(() => {
+        textEl.innerText = movieLines[currentLineIndex];
+        textEl.classList.add('visible');
+
+        setTimeout(() => {
+          timerFill.style.transition = 'width 4.8s linear';
+          timerFill.style.width = '100%';
+        }, 50);
+
+        currentLineIndex = (currentLineIndex + 1) % movieLines.length;
+        movieTimer = setTimeout(showNextLine, 5000);
+      }, 400);
+    }
+
+    // Screen Tap Popups
+    window.addEventListener('pointerdown', function(e) {
+      // Don't spawn popup if clicking directly on music widget
+      if (e.target.closest('.music-widget')) return;
+
+      const x = e.clientX;
+      const y = e.clientY;
+      const randomText = tapPhrases[Math.floor(Math.random() * tapPhrases.length)];
+
+      const popup = document.createElement('div');
+      popup.className = 'tap-popup';
+      popup.innerText = randomText;
+      popup.style.left = `${x}px`;
+      popup.style.top = `${y}px`;
+
+      document.body.appendChild(popup);
+
+      setTimeout(() => {
+        if (popup.parentNode) {
+          popup.parentNode.removeChild(popup);
+        }
+      }, 1800);
+    });
+
+    // Particle Canvas Effect
+    const canvas = document.getElementById('sparkles');
+    const ctx = canvas.getContext('2d');
+    let width, height;
+    let particles = [];
+
+    function resizeCanvas() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    }
+
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    class Particle {
+      constructor() { this.reset(); }
+      reset() {
+        this.x = Math.random() * width;
+        this.y = height + Math.random() * 50;
+        this.size = Math.random() * 3 + 1;
+        this.speedY = Math.random() * 1.5 + 0.5;
+        this.speedX = (Math.random() - 0.5) * 0.8;
+        this.alpha = Math.random() * 0.7 + 0.3;
+        this.gold = Math.random() > 0.3;
+      }
+      update() {
+        this.y -= this.speedY;
+        this.x += this.speedX;
+        if (this.y < -10) this.reset();
+      }
+      draw() {
+        ctx.save();
+        ctx.globalAlpha = this.alpha;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fillStyle = this.gold ? '#ffd700' : '#ff758c';
+        ctx.shadowBlur = 10;
+        ctx.shadowColor = this.gold ? '#ffd700' : '#ff758c';
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    for (let i = 0; i < 60; i++) particles.push(new Particle());
+
+    function animateParticles() {
+      ctx.clearRect(0, 0, width, height);
+      particles.forEach(p => { p.update(); p.draw(); });
+      requestAnimationFrame(animateParticles);
+    }
+    animateParticles();
+  </script>
+</body>
+  </html>
+  
